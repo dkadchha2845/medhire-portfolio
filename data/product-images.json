@@ -1,0 +1,434 @@
+{
+  "abs-anaesthesia-trolley": [
+    {
+      "src": "/products/abs-anaesthesia-trolley-1.jpg",
+      "w": 603,
+      "h": 1000
+    }
+  ],
+  "abs-deluxe-fowler-bed": [
+    {
+      "src": "/products/abs-deluxe-fowler-bed-1.jpg",
+      "w": 600,
+      "h": 600
+    }
+  ],
+  "abs-head-and-foot-panel": [
+    {
+      "src": "/products/abs-head-and-foot-panel-1.jpg",
+      "w": 500,
+      "h": 500
+    },
+    {
+      "src": "/products/abs-head-and-foot-panel-2.jpg",
+      "w": 563,
+      "h": 1000
+    }
+  ],
+  "attendant-bed": [
+    {
+      "src": "/products/attendant-bed-1.jpg",
+      "w": 1000,
+      "h": 449
+    },
+    {
+      "src": "/products/attendant-bed-2.jpg",
+      "w": 1024,
+      "h": 556
+    }
+  ],
+  "attendant-bed-cum-chair": [
+    {
+      "src": "/products/attendant-bed-cum-chair-1.jpg",
+      "w": 1024,
+      "h": 776
+    }
+  ],
+  "b-type-oxygen-cylinder": [
+    {
+      "src": "/products/b-type-oxygen-cylinder-1.jpg",
+      "w": 749,
+      "h": 750
+    },
+    {
+      "src": "/products/b-type-oxygen-cylinder-2.jpg",
+      "w": 651,
+      "h": 1000
+    }
+  ],
+  "bedside-locker-abs": [
+    {
+      "src": "/products/bedside-locker-abs-1.jpg",
+      "w": 711,
+      "h": 1000
+    }
+  ],
+  "bedside-locker-laminated": [
+    {
+      "src": "/products/bedside-locker-laminated-1.jpg",
+      "w": 923,
+      "h": 1024
+    }
+  ],
+  "bedside-screen": [
+    {
+      "src": "/products/bedside-screen-1.jpg",
+      "w": 1024,
+      "h": 1005
+    },
+    {
+      "src": "/products/bedside-screen-2.jpg",
+      "w": 1000,
+      "h": 843
+    }
+  ],
+  "blood-donation-couch": [
+    {
+      "src": "/products/blood-donation-couch-1.jpg",
+      "w": 868,
+      "h": 1000
+    },
+    {
+      "src": "/products/blood-donation-couch-2.jpg",
+      "w": 750,
+      "h": 1000
+    }
+  ],
+  "commode-chair": [
+    {
+      "src": "/products/commode-chair-1.jpg",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "electric-power-wheelchair": [
+    {
+      "src": "/products/electric-power-wheelchair-1.jpg",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "electric-reclining-wheelchair": [
+    {
+      "src": "/products/electric-reclining-wheelchair-1.jpg",
+      "w": 1000,
+      "h": 803
+    },
+    {
+      "src": "/products/electric-reclining-wheelchair-2.jpg",
+      "w": 720,
+      "h": 720
+    }
+  ],
+  "electric-semi-fowler-mattress": [
+    {
+      "src": "/products/electric-semi-fowler-mattress-1.jpg",
+      "w": 1024,
+      "h": 977
+    }
+  ],
+  "examination-couch": [
+    {
+      "src": "/products/examination-couch-1.jpg",
+      "w": 1024,
+      "h": 835
+    }
+  ],
+  "examination-couch-with-backrest": [
+    {
+      "src": "/products/examination-couch-with-backrest-1.jpg",
+      "w": 1024,
+      "h": 934
+    },
+    {
+      "src": "/products/examination-couch-with-backrest-2.jpg",
+      "w": 1000,
+      "h": 750
+    }
+  ],
+  "examination-table": [
+    {
+      "src": "/products/examination-table-1.jpg",
+      "w": 1000,
+      "h": 729
+    },
+    {
+      "src": "/products/examination-table-2.jpg",
+      "w": 1000,
+      "h": 1000
+    }
+  ],
+  "foldable-manual-wheelchair": [
+    {
+      "src": "/products/foldable-manual-wheelchair-1.jpg",
+      "w": 980,
+      "h": 1000
+    },
+    {
+      "src": "/products/foldable-manual-wheelchair-2.jpg",
+      "w": 750,
+      "h": 1000
+    }
+  ],
+  "full-fowler-bed-2-function-abs-panels": [
+    {
+      "src": "/products/full-fowler-bed-2-function-abs-panels-1.jpg",
+      "w": 500,
+      "h": 500
+    }
+  ],
+  "hospital-dressing-trolley": [
+    {
+      "src": "/products/hospital-dressing-trolley-1.jpg",
+      "w": 768,
+      "h": 768
+    },
+    {
+      "src": "/products/hospital-dressing-trolley-2.jpg",
+      "w": 1000,
+      "h": 750
+    }
+  ],
+  "hub-and-needle-cutter": [
+    {
+      "src": "/products/hub-and-needle-cutter-1.jpg",
+      "w": 996,
+      "h": 1000
+    }
+  ],
+  "infrared-lamp-il50": [
+    {
+      "src": "/products/infrared-lamp-il50-1.jpg",
+      "w": 1000,
+      "h": 1000
+    }
+  ],
+  "iv-saline-stand": [
+    {
+      "src": "/products/iv-saline-stand-1.jpg",
+      "w": 734,
+      "h": 1024
+    },
+    {
+      "src": "/products/iv-saline-stand-2.jpg",
+      "w": 623,
+      "h": 1000
+    }
+  ],
+  "knee-support-open-patella": [
+    {
+      "src": "/products/knee-support-open-patella-1.jpg",
+      "w": 406,
+      "h": 1000
+    }
+  ],
+  "manual-icu-bed-5-function": [
+    {
+      "src": "/products/manual-icu-bed-5-function-1.jpg",
+      "w": 1024,
+      "h": 670
+    }
+  ],
+  "mayos-trolley": [
+    {
+      "src": "/products/mayos-trolley-1.jpg",
+      "w": 947,
+      "h": 1024
+    },
+    {
+      "src": "/products/mayos-trolley-2.jpg",
+      "w": 745,
+      "h": 1000
+    }
+  ],
+  "medical-oxygen-cylinder": [
+    {
+      "src": "/products/medical-oxygen-cylinder-1.jpg",
+      "w": 500,
+      "h": 500
+    }
+  ],
+  "motorized-icu-bed-3-function": [
+    {
+      "src": "/products/motorized-icu-bed-3-function-1.jpg",
+      "w": 1024,
+      "h": 621
+    }
+  ],
+  "motorized-icu-bed-5-function": [
+    {
+      "src": "/products/motorized-icu-bed-5-function-1.jpg",
+      "w": 1024,
+      "h": 640
+    },
+    {
+      "src": "/products/motorized-icu-bed-5-function-2.jpg",
+      "w": 1024,
+      "h": 617
+    },
+    {
+      "src": "/products/motorized-icu-bed-5-function-3.jpg",
+      "w": 808,
+      "h": 463
+    },
+    {
+      "src": "/products/motorized-icu-bed-5-function-4.jpg",
+      "w": 630,
+      "h": 335
+    }
+  ],
+  "motorized-icu-bed-7-function-elite": [
+    {
+      "src": "/products/motorized-icu-bed-7-function-elite-1.jpg",
+      "w": 1024,
+      "h": 640
+    }
+  ],
+  "motorized-semi-fowler-backrest-bed-1-function": [
+    {
+      "src": "/products/motorized-semi-fowler-backrest-bed-1-function-1.jpg",
+      "w": 574,
+      "h": 354
+    }
+  ],
+  "multi-fold-foam-mattress": [
+    {
+      "src": "/products/multi-fold-foam-mattress-1.jpg",
+      "w": 1000,
+      "h": 533
+    }
+  ],
+  "non-folding-wheelchair-with-commode": [
+    {
+      "src": "/products/non-folding-wheelchair-with-commode-1.jpg",
+      "w": 990,
+      "h": 1000
+    }
+  ],
+  "patient-waiting-chair-3-seater": [
+    {
+      "src": "/products/patient-waiting-chair-3-seater-1.jpg",
+      "w": 1000,
+      "h": 735
+    }
+  ],
+  "plain-bed-classic": [
+    {
+      "src": "/products/plain-bed-classic-1.jpg",
+      "w": 1024,
+      "h": 730
+    },
+    {
+      "src": "/products/plain-bed-classic-2.jpg",
+      "w": 1000,
+      "h": 780
+    }
+  ],
+  "recliner-wheelchair-with-commode": [
+    {
+      "src": "/products/recliner-wheelchair-with-commode-1.jpg",
+      "w": 666,
+      "h": 1000
+    }
+  ],
+  "semi-fowler-bed-abs-panel": [
+    {
+      "src": "/products/semi-fowler-bed-abs-panel-1.jpg",
+      "w": 500,
+      "h": 500
+    },
+    {
+      "src": "/products/semi-fowler-bed-abs-panel-2.jpg",
+      "w": 1000,
+      "h": 750
+    }
+  ],
+  "semi-fowler-hospital-bed": [
+    {
+      "src": "/products/semi-fowler-hospital-bed-1.jpg",
+      "w": 500,
+      "h": 500
+    }
+  ],
+  "stair-climbing-wheelchair": [
+    {
+      "src": "/products/stair-climbing-wheelchair-1.jpg",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "stature-meter": [
+    {
+      "src": "/products/stature-meter-1.jpg",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "telescopic-obstetric-gynaec-table": [
+    {
+      "src": "/products/telescopic-obstetric-gynaec-table-1.jpg",
+      "w": 563,
+      "h": 1000
+    }
+  ],
+  "three-function-manual-icu-bed": [
+    {
+      "src": "/products/three-function-manual-icu-bed-1.jpg",
+      "w": 1000,
+      "h": 578
+    },
+    {
+      "src": "/products/three-function-manual-icu-bed-2.jpg",
+      "w": 1000,
+      "h": 622
+    }
+  ],
+  "trachotube-suction": [
+    {
+      "src": "/products/trachotube-suction-1.jpg",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "travel-aluminium-wheelchair": [
+    {
+      "src": "/products/travel-aluminium-wheelchair-1.jpg",
+      "w": 1080,
+      "h": 1350
+    }
+  ],
+  "walkers": [
+    {
+      "src": "/products/walkers-1.jpg",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "/products/walkers-2.jpg",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "/products/walkers-3.jpg",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "/products/walkers-4.jpg",
+      "w": 1080,
+      "h": 1350
+    },
+    {
+      "src": "/products/walkers-5.jpg",
+      "w": 1000,
+      "h": 1000
+    }
+  ],
+  "waste-carrying-trolley": [
+    {
+      "src": "/products/waste-carrying-trolley-1.jpg",
+      "w": 1000,
+      "h": 638
+    }
+  ]
+}

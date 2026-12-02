@@ -1,0 +1,22 @@
+# 301s from the old WordPress/WooCommerce site (medhire.co.in) to the new structure.
+# [CONFIRM] Final list once the old site's URLs are exported (Search Console → Pages),
+# and whether the online shop stays on this domain (if it does, remove the /product rules).
+/about-us                 /about                          301
+/about-us/                /about                          301
+/contact-us               /contact                        301
+/contact-us/              /contact                        301
+/faqs                     /faq                            301
+/faqs/                    /faq                            301
+/privacy-policy           /privacy                        301
+/privacy-policy/          /privacy                        301
+/terms-and-conditions     /terms                          301
+/terms-and-conditions/    /terms                          301
+/shipping-policy          /shipping                       301
+/shipping-policy/         /shipping                       301
+/refund_returns           /returns                        301
+/refund_returns/          /returns                        301
+/product-category/icu-beds/*         /products/icu-beds              301
+/product-category/hospital-beds/*    /products/hospital-beds         301
+/product-category/wheelchairs/*      /products/wheelchairs-mobility  301
+/product-category/*                  /products                       301
+/product/*                           /products                       301

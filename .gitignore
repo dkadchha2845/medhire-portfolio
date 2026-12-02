@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Next.js build output and caches
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Generated responsive images (rebuilt by scripts/optimize-images.mjs on dev/build)
+public/_img/
+
+# Environment and secrets: only the empty template is committed
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare / Vercel local state
+.wrangler/
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local AI/dev tooling config
+.claude/
