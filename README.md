@@ -241,6 +241,7 @@ Roboto Mono was not used: one mono face (Space Mono) keeps the labels consistent
 
 ## Licence
 
-Proprietary: all rights reserved (see `LICENSE`). This is a private repository; don't copy or
-reuse any part of it without written permission. The open-source libraries and OFL fonts it
-uses keep their own licences, listed in `THIRD_PARTY_NOTICES.md`.
+Proprietary: © 2026 Dhrumil Kadchha, all rights reserved (see `LICENSE`). This is a private
+repository; don't copy or reuse any part of it without written permission. The MedHire name,
+logo and product photos belong to Medhire Hospital Accessories. The open-source libraries
+and OFL fonts it uses keep their own licences, listed in `THIRD_PARTY_NOTICES.md`.

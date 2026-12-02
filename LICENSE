@@ -1,15 +1,18 @@
 MedHire website: proprietary licence
 
-Copyright (c) 2026 Medhire Hospital Accessories. All rights reserved.
+Copyright (c) 2026 Dhrumil Kadchha. All rights reserved.
 
-This repository and everything in it, including the source code, design, written content,
-product photography, the MedHire name and logo, and other brand assets, is confidential and
-proprietary.
+This repository and everything in it, including the source code, design, layout, animations
+and written documentation, is confidential and proprietary to the copyright holder above.
 
 No licence is granted to copy, modify, merge, publish, distribute, sublicense or sell any
 part of it, or to use any part of it to build another website or product, without prior
 written permission from the copyright holder. Being given access to this repository does
 not grant any such permission.
+
+Client brand assets: the MedHire name and logo, the product photographs, and the company and
+product information belong to Medhire Hospital Accessories. They are used here with its
+permission and are not licensed under this file.
 
 Third-party software and fonts that are included in, or used by, this project remain under
 their own licences, listed in THIRD_PARTY_NOTICES.md. Nothing in this licence limits the

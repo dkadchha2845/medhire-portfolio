@@ -48,6 +48,6 @@ See "Design notes and deviations" in `README.md`.
 
 ## Brand assets and photography
 
-The MedHire name, the logo (redrawn as SVG from the supplied artwork) and the product
-photographs belong to Medhire Hospital Accessories, and are covered by `LICENSE`, not by
-any open licence.
+The MedHire name, the logo (redrawn as SVG from the supplied artwork), the product
+photographs and the company and product information belong to Medhire Hospital Accessories.
+They are used with its permission and are not covered by any open licence.

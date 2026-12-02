@@ -96,7 +96,7 @@ To add a photo, save it as `public/products/<product-slug>-<n>.jpg` (for example
 
 - [ ] **Privacy, Terms, Shipping and Returns** (`app/privacy`, `app/terms`, `app/shipping`, `app/returns`) are plain-English drafts. They need **legal review**, especially the return windows, shipping zones and the data-retention wording.
 - [ ] Confirm the GSTIN and IEC printed in the footer and on the Quality page.
-- [ ] **Copyright holder in `LICENSE`.** It names Medhire Hospital Accessories (as the site footer does). If the code stays with the developer until handover, or the contract says otherwise, change that line and the matching one in `THIRD_PARTY_NOTICES.md`.
+- [ ] **Code ownership at handover.** `LICENSE` names the developer as copyright holder of the code and design; MedHire's name, logo and photos stay the client's. If the contract transfers the code to the client, update the copyright line in `LICENSE` and the Licence section in `README.md`.
 
 ## 7. Launch configuration
 
