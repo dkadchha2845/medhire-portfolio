@@ -304,7 +304,6 @@ html[data-preloader='on'] body {
   .mark-reveal[data-armed]:not([data-play]) [data-mark-line] { stroke-dashoffset: 1; opacity: 0; }
   .mark-reveal[data-armed]:not([data-play]) [data-mark-dot] { transform: scale(0); }
   .mark-reveal[data-armed]:not([data-play]) [data-l] { transform: translate3d(0, 112%, 0); }
-  .mark-reveal[data-armed]:not([data-play]) [data-fade] { opacity: 0; transform: translate3d(0, 14px, 0); }
 
   .mark-reveal[data-play] [data-mark] {
     animation: mark-open 0.7s var(--ease-quart) var(--t0, 0s) both;
@@ -323,10 +322,6 @@ html[data-preloader='on'] body {
   .mark-reveal[data-play] [data-l] {
     animation: mark-letter 0.75s var(--ease-expo) both;
     animation-delay: calc(var(--t0, 0s) + 0.45s + var(--i, 0) * 0.05s);
-  }
-  .mark-reveal[data-play] [data-fade] {
-    animation: mark-fade 0.6s var(--ease-expo) both;
-    animation-delay: calc(var(--t0, 0s) + 0.95s);
   }
 }
 @keyframes mark-open {
@@ -349,10 +344,6 @@ html[data-preloader='on'] body {
 @keyframes mark-letter {
   from { transform: translate3d(0, 112%, 0); }
   to { transform: translate3d(0, 0, 0); }
-}
-@keyframes mark-fade {
-  from { opacity: 0; transform: translate3d(0, 14px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* Hero and page-hero intros: CSS-driven so they run from first paint, independent of
@@ -802,4 +793,12 @@ html[data-menu='scaled'] #page {
     from { opacity: 0; }
     to { opacity: 1; }
   }
+}
+
+/* The floating WhatsApp button steps aside while the footer lockup is on screen, so it never
+   sits on the letters (components/layout/FooterLockup.tsx sets the flag). */
+html[data-fab-away] .wa-fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
