@@ -167,23 +167,28 @@ export function MenuDrawer() {
           <p className="label mt-9 mb-3 text-ink-60 menu-item" style={stagger()}>
             Most popular
           </p>
-          <ul className="menu-item no-scrollbar -mx-6 flex snap-x gap-3 overflow-x-auto px-6 pb-1 sm:-mx-8 sm:px-8" style={stagger()}>
+          {/* Swipe row that bleeds to the panel edges. scroll-padding matches the side padding, so
+              the cards snap in line with the headings instead of to the panel's edge. */}
+          <ul
+            className="menu-item no-scrollbar -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-1 sm:-mx-8 sm:scroll-px-8 sm:px-8"
+            style={stagger()}
+          >
             {popular.map((p) => (
-              <li key={p.slug} className="w-[150px] shrink-0 snap-start">
+              <li key={p.slug} className="w-[156px] shrink-0 snap-start">
                 <Link href={productHref(p)} onClick={close} className="group block">
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-[18px] bg-mist">
+                  <span className="relative block aspect-square overflow-hidden rounded-[18px] bg-mist">
                     {p.images[0] ? (
                       <Image
                         src={p.images[0].src}
                         alt=""
                         fill
-                        sizes="150px"
+                        sizes="156px"
                         className="melt object-contain p-3 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-105"
                       />
                     ) : null}
                   </span>
-                  <span className="mt-2 block text-[0.9rem] leading-snug font-medium text-ink/90 group-hover:text-green-700">{p.name}</span>
-                  <span className="mt-0.5 block text-[0.8rem] leading-snug text-ink-60">{p.keySpecs[0]}</span>
+                  <span className="mt-2.5 line-clamp-2 block text-[0.9rem] leading-snug font-medium text-ink/90 group-hover:text-green-700">{p.name}</span>
+                  <span className="mt-1 line-clamp-1 block text-[0.8rem] leading-snug text-ink-60">{p.keySpecs[0]}</span>
                 </Link>
               </li>
             ))}

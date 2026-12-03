@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { gsap, useGSAP, MQ } from '@/lib/gsap'
 import { process } from '@/data/content'
 import { Label } from '@/components/ui/Label'
@@ -8,24 +8,32 @@ import { RevealText } from '@/components/motion/Reveal'
 import { Icon } from '@/components/ui/Icon'
 import { LiquidBg } from '@/components/fx/LiquidBg'
 
-// Circle geometry (viewBox 760 × 600, centre 380/300, r 200). Nodes clockwise from the top.
-const C = { x: 380, y: 300, r: 200 }
+// Circle geometry in a 760 × 640 viewBox. The circle is kept small enough that every step
+// label has room outside it. Nodes run clockwise from the top.
+const VB = { w: 760, h: 640 }
+const C = { x: 380, y: 320, r: 160 }
+const NODE_R = 22
 const nodes = [
-  { x: 380, y: 100 },
-  { x: 580, y: 300 },
-  { x: 380, y: 500 },
-  { x: 180, y: 300 },
+  { x: C.x, y: C.y - C.r },
+  { x: C.x + C.r, y: C.y },
+  { x: C.x, y: C.y + C.r },
+  { x: C.x - C.r, y: C.y },
 ]
 const arc = (a: { x: number; y: number }, b: { x: number; y: number }) => `M${a.x} ${a.y}A${C.r} ${C.r} 0 0 1 ${b.x} ${b.y}`
 const arcs = [arc(nodes[0], nodes[1]), arc(nodes[1], nodes[2]), arc(nodes[2], nodes[3])]
 const loopArc = arc(nodes[3], nodes[0])
 
-// Label boxes placed around the circle (percent of the 760 × 600 box).
-const labelPos = [
-  'left-1/2 top-0 w-[36%] -translate-x-1/2 text-center',
-  'left-[79.5%] top-1/2 w-[20.5%] -translate-y-1/2',
-  'left-1/2 top-[86%] w-[36%] -translate-x-1/2 text-center',
-  'right-[79.5%] top-1/2 w-[20.5%] -translate-y-1/2 text-right',
+// Each label sits outside its node with the same clearance (GAP viewBox units past the node's
+// edge, about 18–20 px), its text aligned towards the node: above the top node, right of the
+// right node, below the bottom node, left of the left node.
+const GAP = 20
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`
+const side = pct(VB.w - (nodes[1].x + NODE_R + GAP), VB.w) // room beside a side node
+const labelStyle: CSSProperties[] = [
+  { left: '50%', bottom: pct(VB.h - (nodes[0].y - NODE_R - GAP), VB.h), width: '46%', translate: '-50% 0', textAlign: 'center' },
+  { left: pct(nodes[1].x + NODE_R + GAP, VB.w), top: pct(nodes[1].y, VB.h), width: side, translate: '0 -50%' },
+  { left: '50%', top: pct(nodes[2].y + NODE_R + GAP, VB.h), width: '46%', translate: '-50% 0', textAlign: 'center' },
+  { right: pct(VB.w - (nodes[3].x - NODE_R - GAP), VB.w), top: pct(nodes[3].y, VB.h), width: side, translate: '0 -50%', textAlign: 'right' },
 ]
 
 /**
@@ -40,7 +48,8 @@ export function ProcessLoop() {
       mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: '[data-loop]', start: 'top 72%', end: 'bottom 62%', scrub: 0.8 },
+          // finishes by the time the diagram is centred on screen, so it is never seen half-drawn
+          scrollTrigger: { trigger: '[data-loop]', start: 'top 80%', end: 'center 52%', scrub: 0.8 },
         })
         tl.from('[data-node="0"]', { scale: 0, transformOrigin: '50% 50%', duration: 0.3 })
           .from('[data-label="0"]', { autoAlpha: 0, y: 16, duration: 0.3 }, '<')
@@ -72,7 +81,7 @@ export function ProcessLoop() {
   return (
     <section ref={root} data-theme="green" aria-labelledby="process-title" className="on-dark relative isolate overflow-x-clip py-24 text-white sm:py-32">
       <LiquidBg tone="dark" seed={2} className="-z-10" />
-      <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center">
+      <div className="container-x grid gap-14 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:items-center">
         <div>
           <Label n="05" className="text-mint-200">
             How we work
@@ -86,8 +95,8 @@ export function ProcessLoop() {
         </div>
 
         {/* Desktop loop diagram */}
-        <div data-loop className="relative mx-auto hidden aspect-[760/600] w-full max-w-[760px] lg:block">
-          <svg viewBox="0 0 760 600" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+        <div data-loop className="relative mx-auto hidden aspect-[760/640] w-full max-w-[760px] lg:block">
+          <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
             <defs>
               <marker id="loop-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 10 5 0 10z" fill="var(--color-signal)" />
@@ -112,7 +121,7 @@ export function ProcessLoop() {
             </g>
             {nodes.map((n, i) => (
               <g key={i} data-node={i}>
-                <circle cx={n.x} cy={n.y} r={22} fill="var(--color-green-900)" stroke="var(--color-mint-200)" strokeWidth={1.5} />
+                <circle cx={n.x} cy={n.y} r={NODE_R} fill="var(--color-green-900)" stroke="var(--color-mint-200)" strokeWidth={1.5} />
                 <text x={n.x} y={n.y + 4.5} textAnchor="middle" fill="#fff" fontSize="13" fontFamily="var(--font-mono)">
                   {process[i].n}
                 </text>
@@ -121,17 +130,17 @@ export function ProcessLoop() {
           </svg>
           <ol>
             {process.map((s, i) => (
-              <li key={s.n} data-label={i} className={`absolute ${labelPos[i]}`}>
-                <h3 className="text-[1.15rem] leading-tight font-[480] tracking-[-0.02em]">{s.title}</h3>
-                <p className="mt-1 text-[0.92rem] leading-snug text-white/65">{s.body}</p>
+              <li key={s.n} data-label={i} className="absolute" style={labelStyle[i]}>
+                <h3 className="text-[1.125rem] leading-tight font-[480] tracking-[-0.02em] text-balance">{s.title}</h3>
+                <p className="mt-1.5 text-[0.9rem] leading-snug text-pretty text-white/65">{s.body}</p>
               </li>
             ))}
           </ol>
-          <div data-loop-caption className="absolute top-1/2 left-1/2 w-[34%] -translate-x-1/2 -translate-y-1/2 text-center">
+          <div data-loop-caption className="absolute top-1/2 left-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2 text-center">
             <p className="label inline-flex items-center gap-2 text-signal">
               <Icon name="loop" size={16} /> After-sales support
             </p>
-            <p className="mt-3 text-[1.05rem] leading-snug text-white/85">
+            <p className="mt-3 text-[1rem] leading-snug text-balance text-white/85">
               Feedback from every installation goes back into how we build the next one.
             </p>
           </div>
