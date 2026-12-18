@@ -13,11 +13,11 @@
     { "source": "/terms-and-conditions{/}?", "destination": "/terms", "statusCode": 301 },
     { "source": "/shipping-policy{/}?", "destination": "/shipping", "statusCode": 301 },
     { "source": "/refund_returns{/}?", "destination": "/returns", "statusCode": 301 },
-    { "source": "/product-category/icu-beds/:path*", "destination": "/products/icu-beds", "statusCode": 301 },
-    { "source": "/product-category/hospital-beds/:path*", "destination": "/products/hospital-beds", "statusCode": 301 },
-    { "source": "/product-category/wheelchairs/:path*", "destination": "/products/wheelchairs-mobility", "statusCode": 301 },
-    { "source": "/product-category/:path*", "destination": "/products", "statusCode": 301 },
-    { "source": "/product/:path*", "destination": "/products", "statusCode": 301 }
+    { "source": "/product-category/icu-beds(/.*)?", "destination": "/products/icu-beds", "statusCode": 301 },
+    { "source": "/product-category/hospital-beds(/.*)?", "destination": "/products/hospital-beds", "statusCode": 301 },
+    { "source": "/product-category/wheelchairs(/.*)?", "destination": "/products/wheelchairs-mobility", "statusCode": 301 },
+    { "source": "/product-category(/.*)?", "destination": "/products", "statusCode": 301 },
+    { "source": "/product(/.*)?", "destination": "/products", "statusCode": 301 }
   ],
   "headers": [
     {
