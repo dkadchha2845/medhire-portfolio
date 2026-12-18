@@ -1,6 +1,7 @@
 /**
  * Lead handling shared by the dev API route (app/api/lead/route.dev.ts) and the production
- * Cloudflare Pages Function (functions/api/lead.ts). Runtime-agnostic: Web APIs only.
+ * functions: the Vercel Function (api/lead.ts) and the Cloudflare Pages Function
+ * (functions/api/lead.ts). Runtime-agnostic: Web APIs only.
  */
 
 export type LeadKind = 'quote' | 'contact'
@@ -146,7 +147,7 @@ export async function handleLeadRequest(
   const secret = env.TURNSTILE_SECRET_KEY || '1x0000000000000000000000000000000AA'
   const token = typeof fd.get('cf-turnstile-response') === 'string' ? (fd.get('cf-turnstile-response') as string) : ''
   try {
-    const human = await verifyTurnstile(token, secret, request.headers.get('CF-Connecting-IP'))
+    const human = await verifyTurnstile(token, secret, request.headers.get('CF-Connecting-IP') ?? request.headers.get('x-real-ip'))
     if (!human) return json({ ok: false, error: 'Please complete the security check and try again.' }, 400)
   } catch {
     return json({ ok: false, error: 'Security check unavailable. Please try again, or call us.' }, 503)

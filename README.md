@@ -3,7 +3,7 @@
 The corporate site for **MedHire** (Medhire Hospital Accessories), a Bengaluru maker and supplier of ICU beds, hospital furniture and medical equipment.
 
 - **Stack:** Next.js (App Router, TypeScript) and Tailwind CSS v4. Motion uses GSAP (ScrollTrigger, SplitText, Flip) and Lenis; the 3D bed uses React Three Fiber and drei.
-- **Hosting:** exported as static HTML for **Cloudflare Pages**. One Pages Function handles the forms.
+- **Hosting:** exported as static HTML and hosted on **Vercel** (`vercel.json`). One Vercel Function handles the forms. It also runs on Cloudflare Pages unchanged (see the end of the deploy section).
 
 ```bash
 npm install
@@ -47,10 +47,12 @@ lib/
   gsap.ts               GSAP registration + media-query constants
   fx/                   gl.ts (tiny WebGL1 quad helper), shaders.ts (liquid GLSL), pointer.ts (shared mouse store)
   image-loader.ts       next/image loader for pre-generated WebP sizes
-functions/api/lead.ts   Cloudflare Pages Function: POST /api/lead in production
+api/lead.ts             Vercel Function: POST /api/lead in production
+functions/api/lead.ts   Same endpoint as a Cloudflare Pages Function (alternative host)
+vercel.json             Vercel build settings, security headers, cache rules, 301s
 public/
   products/             Client product photos (source JPEGs)
-  _headers _redirects   Cloudflare security headers, cache rules, 301s
+  _headers _redirects   Cloudflare Pages versions of the headers and 301s (not used on Vercel)
 scripts/
   optimize-images.mjs   WebP sizes + product photo manifest
   make-brand-images.mjs OG image and Apple touch icon
@@ -105,7 +107,7 @@ The `/quote` (three steps, with file upload) and `/contact` forms post `multipar
 **Two runtimes, one handler.** Both call `handleLeadRequest()` in `lib/lead.ts`:
 
 - in development, `app/api/lead/route.dev.ts` handles the request;
-- in production, the Pages Function `functions/api/lead.ts` does. The `.dev.ts` page extension keeps the dev route out of the static export.
+- in production, the Vercel Function `api/lead.ts` does (or `functions/api/lead.ts` on Cloudflare Pages). The `.dev.ts` page extension keeps the dev route out of the static export.
 
 **Checks, in order:**
 
@@ -122,18 +124,32 @@ Environment variables (see `.env.example`):
 
 | Variable | Where |
 |---|---|
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Build-time (Pages → Settings → Environment variables) |
-| `TURNSTILE_SECRET_KEY` | Pages Function (encrypt it) |
-| `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET` | Pages Function (encrypt the key and secret) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Build-time (Vercel → Settings → Environment Variables; redeploy after changing it) |
+| `TURNSTILE_SECRET_KEY` | The function (mark it Sensitive) |
+| `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET` | The function (mark the key and secret Sensitive) |
 
-## Deploying to Cloudflare Pages
+## Deploying to Vercel
+
+The Vercel project is linked to the GitHub repository, so every push to `main` builds and goes live, and every other branch gets a preview URL. `vercel.json` holds everything the build needs:
+
+- **Framework preset: Other.** The site is a static export, so Vercel just runs `npm run build` (images are optimised first, then `next build` writes `out/`) and serves `out/`.
+- **Clean URLs** (`/about` rather than `/about.html`).
+- **Security headers and the CSP** from `_headers`, plus long caching for `/_next/static`, `/_img` and `/products`.
+- **The 301 redirects** from the old site. Check them first (CONTENT-TODO §7).
+- **`api/lead.ts`** becomes the live `POST /api/lead` function.
+
+To set it up again from scratch: import the repository in Vercel, leave the settings as they are (they come from `vercel.json`), and add the variables above to Production (and Preview if you want working forms on previews). Use **Node 22**.
+
+To use your own domain, add it under Project → Settings → Domains. The canonical URLs, sitemap and Open Graph tags already point at `https://medhire.co.in` (`data/site.ts`), so change `site.url` if the final domain is different.
+
+### Cloudflare Pages instead
 
 1. Create a Pages project from the repository.
 2. Set **Build command** to `npm run build` and **Build output directory** to `out`.
 3. Set **Environment variable** `NODE_VERSION` to `22`.
 4. Add the variables above to Production (and to Preview if you want working forms on previews).
 5. Pages picks up `functions/` automatically, which makes `/api/lead` live.
-6. `public/_headers` sets the CSP and security headers plus long caching for `/_next/static` and `/_img`. `public/_redirects` holds the 301s from the old site; check them first (CONTENT-TODO §7).
+6. `public/_headers` sets the CSP and security headers plus long caching for `/_next/static` and `/_img`. `public/_redirects` holds the 301s from the old site.
 
 The CSP allows `'unsafe-inline'` scripts: Next's static export inlines its bootstrap data. It also allows exactly these third-party origins:
 
@@ -143,7 +159,7 @@ The CSP allows `'unsafe-inline'` scripts: Next's static export inlines its boots
 | `youtube-nocookie.com`, `i.ytimg.com` | Video facades |
 | `google.com/maps` | The map |
 
-If you add a service, add it to `_headers`.
+If you add a service, add it to the CSP in `vercel.json` (and `public/_headers` if you use Cloudflare).
 
 ---
 
