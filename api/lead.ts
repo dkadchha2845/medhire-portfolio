@@ -7,7 +7,9 @@
  *   TURNSTILE_SECRET_KEY, ERPNEXT_URL, ERPNEXT_API_KEY, ERPNEXT_API_SECRET
  * (NEXT_PUBLIC_TURNSTILE_SITE_KEY is read at build time by the site itself.)
  */
-import { handleLeadRequest } from '../lib/lead'
+// the explicit .js is required: Vercel runs this file as an ES module, which does not resolve
+// extensionless imports (TypeScript maps it back to lib/lead.ts)
+import { handleLeadRequest } from '../lib/lead.js'
 
 export default {
   async fetch(request: Request) {
